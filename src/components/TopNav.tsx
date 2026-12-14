@@ -39,7 +39,6 @@ import { useNavigationLoading } from './NavigationLoadingProvider';
 import NavScrollContainer from './NavScrollContainer';
 import SearchSuggestions from './SearchSuggestions';
 import { useSite } from './SiteProvider';
-import SiteNameWatermark from './SiteNameWatermark';
 import SourceSelector from './SourceSelector';
 import { ThemeToggle } from './ThemeToggle';
 import useNavAutoHide from './useNavAutoHide';
@@ -401,13 +400,12 @@ const TopNav = ({ activePath }: TopNavProps) => {
             <div className='absolute left-1/2 transform -translate-x-1/2'>
               <Link
                 href='/'
-                className='relative flex items-center justify-center select-none hover:opacity-80 transition-opacity duration-200'
+                className='flex items-center justify-center select-none hover:opacity-80 transition-opacity duration-200'
                 onClick={() => {
                   if (active !== '/') startLoading();
                 }}
               >
-                <SiteNameWatermark className='w-36' />
-                <span className='relative z-10 top-nav__logo font-bold text-green-600 tracking-tight'>
+                <span className='top-nav__logo font-bold text-green-600 tracking-tight'>
                   {siteName}
                 </span>
               </Link>
@@ -415,13 +413,12 @@ const TopNav = ({ activePath }: TopNavProps) => {
           ) : (
             <Link
               href='/'
-              className='relative flex items-center justify-center select-none hover:opacity-80 transition-opacity duration-200 flex-shrink-0'
+              className='flex items-center justify-center select-none hover:opacity-80 transition-opacity duration-200 flex-shrink-0'
               onClick={() => {
                 if (active !== '/') startLoading();
               }}
             >
-              <SiteNameWatermark className='w-36' />
-              <span className='relative z-10 top-nav__logo font-bold text-green-600 tracking-tight'>
+              <span className='top-nav__logo font-bold text-green-600 tracking-tight'>
                 {siteName}
               </span>
             </Link>
